@@ -1,0 +1,60 @@
+.seats-container{
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+.seat{
+    width: 50px;
+    height: 40px;
+
+    border: none;
+    border-width: 3px;
+    border-radius: 8px;
+}
+
+.seat-container{
+  position: relative;
+  height: 50px;
+  width: 50px;
+}
+
+.seat-container .base{
+  position: absolute;
+
+  left: 0px;
+  bottom: 0px;
+
+  height: 25px;
+  width: 50px;
+
+  border: none;
+  border-radius: 5px;
+  background-color: white;
+}
+
+.seat-container .top{
+  left: 8px;
+  bottom: 10px;
+  height: 25px;
+  position: absolute;
+  width: 34px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgb(230, 230, 230);
+}
+
+.base.selected{
+  background-color: rgb(64, 215, 110);
+}
+
+.top.selected{
+  background-color: rgb(80, 255, 133);
+}
+
+.base.busy{
+  background-color: rgb(255, 80, 80);
+}
+
+.top.busy{
+  background-color: rgb(187, 58, 58);
+}

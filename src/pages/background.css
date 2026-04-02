@@ -1,0 +1,67 @@
+.bg-color {
+  z-index: -5;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: #0011ff69;
+}
+.bg-payment-color {
+  z-index: -5;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: #00eeff69;
+}
+.light-blue {
+  background-color: #268ef0;
+}
+
+.dark-purple {
+  background-color: #8c19f8;
+}
+
+.light-green {
+  background-color: #69ff06;
+}
+
+.salat-green {
+  background-color: #b3ff00;
+}
+
+
+.ball-top{
+  left: -75px;
+  top: 100px;
+}
+
+.ball-bottom{
+  right: -75px;
+  bottom: 100px;
+}
+
+.ball{
+  z-index: -1;
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 125px;
+  border: none;
+  filter: blur(100px);
+
+}
+.ball-animated{
+  animation-name: slide;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-fill-mode: forwards;
+}
+
+@keyframes slide {
+  0% {
+    left: -100px;
+  }
+  100% {
+    left: 200px;
+  }
+}

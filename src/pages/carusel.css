@@ -1,0 +1,17 @@
+.blur-home{
+  filter: blur(3px);
+}
+
+.movie-animated{
+    position: absolute;
+    animation: slide linear infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}

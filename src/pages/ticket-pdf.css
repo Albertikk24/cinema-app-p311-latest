@@ -1,0 +1,5 @@
+.ticket-pdf-container{
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}

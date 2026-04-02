@@ -1,0 +1,5 @@
+.movie-container{
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}

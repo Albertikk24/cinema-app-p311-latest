@@ -1,0 +1,50 @@
+.glowing-box {
+  background: linear-gradient(to right, #008a75, #8b19bc);
+}
+
+.a4-container{
+  position: absolute;
+  top: 0;
+  left: -250mm;
+  width: 210mm;
+  padding: 25px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  row-gap: 10px;
+  gap: 10px;
+}
+
+#root{
+  height: 100dvh;
+
+}
+
+.back-btn{
+  position: absolute;
+  height: 44px;
+  width: 44px;
+  border-radius: 22px;
+  padding: 0px;
+  margin: 0px;
+  font-size: 30px;
+  padding-bottom: 5px;
+  border: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background-color:rgba(43, 43, 43, 0.459);
+  
+}
+
+.hypik-font{
+  font-family: 'hypik', sans-serif;
+}
+
+@font-face {
+  font-family: "hypik";
+  src: url("hypik.otf") format('opentype');
+}

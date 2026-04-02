@@ -1,0 +1,13 @@
+.bg-image{
+  z-index: -5;
+  filter: blur(20px);
+  position: absolute;
+  height: 100dvh;
+}
+
+.movies-list-container{
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
