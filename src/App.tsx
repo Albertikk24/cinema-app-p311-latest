@@ -33,7 +33,7 @@ const App = () => {
 
 export default App;
 
-export const CINEMA_NAME = "CineMax";
+export const CINEMA_NAME = "Max Cinema";
 
 export const DESCRIPTION_TEXTS = [
   "Cервис онлайн-бронирования билетов в кино. Проект создан как пример современного веб-сервиса для покупки билетов.",

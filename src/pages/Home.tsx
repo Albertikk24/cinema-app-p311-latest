@@ -22,6 +22,15 @@ export const Home = () => {
   const handleSettingsClick = () => {
     setSettingsOpen(!isSettingsOpen);
   };
+  
+  const isMobile = window.innerWidth < 800;
+
+  const nameSize = isMobile ? "54px" : "80px";
+
+  const textWidth = isMobile ? "100%" : "30%";
+  const textSize = isMobile ? "14" : "18";
+
+  const buttonWidth = isMobile ? "50%" : "200px";
 
   return (
     <div
@@ -46,17 +55,28 @@ export const Home = () => {
         </svg>
       </button>
 
-      <span className="hypik-font" style={{ fontSize: "44px" }}>
+      <span
+        className="hypik-font px-2 lh-1"
+        style={{ fontSize: nameSize, color: "rgb(0, 4, 255)" }}
+      >
         {CINEMA_NAME}
       </span>
 
       {DESCRIPTION_TEXTS.map((t, i) => (
-        <span key={i}>{t}</span>
+        <span style={{ fontSize: textSize, width: textWidth }} className="px-4 lh-1" key={i}>
+          {t}
+        </span>
       ))}
 
       <button
         onClick={handleMoviesListClick}
-        className="btn btn-primary btn-lg w-50 rounded-pill mt-5"
+        className="btn btn-primary btn-lg rounded-pill mt-4"
+        style={{
+          textTransform: "uppercase",
+          letterSpacing: "5px",
+          fontWeight: "800",
+          width: buttonWidth
+        }}
       >
         Начать
       </button>
