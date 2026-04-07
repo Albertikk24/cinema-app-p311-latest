@@ -7,14 +7,28 @@ export const About = () => {
   const handleBackClick = () => {
     navigate("/");
   };
+
+  const isMobile = window.innerWidth < 800;
+
+  const nameSize = isMobile ? "44px" : "70px";
+
+  const textWidth = isMobile ? "100%" : "50%";
+  const textSize = isMobile ? "14px" : "18px";
+
   return (
-    <div className="d-flex flex-column align-items-center p-4 gap-3 text-start position-relative">
-      <span className="fs-1">О проекте</span>
+    <div className="d-flex flex-column align-items-center p-4 gap-5 text-start position-relative">
+      <span className="lh-1 text-center" style={{ fontSize: nameSize }}>
+        О проекте
+      </span>
 
-      <span>{ABOUT_PROJECT}</span>
-      <span className="fs-1">Используемые технологии</span>
+      <span style={{ width: textWidth, fontSize: textSize }}>
+        {ABOUT_PROJECT}
+      </span>
+      <span className="lh-1 text-center" style={{ width: textWidth, fontSize: nameSize }}>
+        Используемые технологии
+      </span>
 
-      <span>{TECHNOLOGIES}</span>
+      <span style={{ width: textWidth, fontSize: textSize }} >{TECHNOLOGIES}</span>
       <button
         style={{ left: "10px", top: "20px" }}
         onClick={handleBackClick}

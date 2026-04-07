@@ -23,29 +23,52 @@ export const Halls = () => {
     navigate("/datetime");
   };
 
+  const isMobile = window.innerWidth < 800;
+
+  const nameSize = isMobile ? "20px" : "26px";
+
+  const textSize = isMobile ? "14px" : "20px";
+
+  const buttonWidth = isMobile ? "80%" : "250px";
+
   return (
     <div className="d-flex flex-column gap-3 align-items-center halls-container">
       <Background />
-        <button
-          style={{ left: "10px", top: "10px" }}
-          onClick={handleBackClick}
-          className="back-btn"
-        >
-          ←
-        </button>
-        <button
-          style={{ right: "10px", top: "10px" }}
-          onClick={handleCloseClick}
-          className="back-btn"
-        >
-          🗙
-        </button>
-      <div className="my-1" ></div>
-      <span className="display-5 text-center w-100 my-5 px-3 " >{selectedFilm?.name}</span>
-      <span className="display-5 text-center w-100 px-3 " >Выберите зал</span>
-      <div className="d-flex flex-column justify-content-start gap-2 w-100 px-5">
+      <button
+        style={{ left: "10px", top: "10px" }}
+        onClick={handleBackClick}
+        className="back-btn"
+      >
+        ←
+      </button>
+      <button
+        style={{ right: "10px", top: "10px" }}
+        onClick={handleCloseClick}
+        className="back-btn"
+      >
+        🗙
+      </button>
+      <div className="my-4"></div>
+      <span
+        style={{ fontSize: nameSize }}
+        className="text-center px-3 text-wrap lh-1"
+      >
+        {selectedFilm?.name}
+      </span>
+      <span style={{ fontSize: textSize }} className="text-center px-3 ">
+        Выберите зал
+      </span>
+      <div
+        style={{
+          overflowY: "scroll",
+          flexWrap: isMobile ? "inherit" : "wrap",
+          width: isMobile ? "100%" : "50%"
+        }}
+        className="mt-5 d-flex flex-column justify-content-start align-items-center gap-3 w-100 px-5 flex-md-row justify-content-md-center"
+      >
         {HALLS.map((h) => (
           <button
+            style={{ width: buttonWidth }}
             key={h.name}
             onClick={() => handleHallClick(h)}
             className="btn btn-outline-light p-4 rounded-5"

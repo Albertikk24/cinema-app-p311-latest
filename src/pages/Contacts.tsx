@@ -11,11 +11,20 @@ export const Contacts = () => {
     window.open("https://t.me/Albert_ikk", "_blank");
   };
 
+  const isMobile = window.innerWidth < 800;
+
+  const nameSize = isMobile ? "54px" : "70px";
+
+  const buttonWidth = isMobile ? "50%" : "200px";
+
   return (
     <div className="d-flex flex-column align-items-center p-4 gap-3 position-relative">
-      <span className="fs-1">Контакты</span>
+      <span style={{ fontSize: nameSize }}>
+        Контакты
+      </span>
       <span>Альберт Иккерт</span>
       <button
+        style={{ width: buttonWidth }}
         onClick={handleTgClick}
         className="btn btn-primary rounded-pill px-4"
       >

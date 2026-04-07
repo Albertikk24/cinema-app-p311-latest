@@ -48,3 +48,17 @@
   font-family: "hypik";
   src: url("hypik.otf") format('opentype');
 }
+
+::-webkit-scrollbar{
+  height: 8px;
+}
+
+::-webkit-scrollbar-track{
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb{
+  border: none;
+  background-color: rgba(84, 84, 84, 0.506);
+  border-radius: 5px;
+}

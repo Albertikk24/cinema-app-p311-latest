@@ -23,6 +23,10 @@ export const MoviesList = () => {
     setFilmName(fn);
   };
 
+  const isMobile = window.innerWidth < 800;
+
+  const searchWidth = isMobile ? "85%" : "25%";
+
   return (
     <div className="d-flex flex-column gap-1 align-items-center h-100 movies-list-container">
       <Background />
@@ -54,8 +58,8 @@ export const MoviesList = () => {
       <span className="fw-bold fs-4 my-4">Выберите фильм</span>
 
       <input
-        style={{ backgroundColor: "rgba(54,54,54,0.2)" }}
-        className="form-control w-75 mb-4"
+        style={{ width: searchWidth, backgroundColor: "rgba(54,54,54,0.2)" }}
+        className="form-control mb-4"
         type="text"
         placeholder="Введите название фильма"
         onChange={(e) => handleSearchFilmChange(e.target.value)}
@@ -165,17 +169,20 @@ const MovieCollection = ({
     m.name.toLowerCase().includes(filmName.toLowerCase()),
   );
 
+  const isMobile = window.innerWidth < 800;
+  const parentWidth = isMobile ? "100%" : "40%";
+
   if (moviesToShow.length === 0) {
-    return <></>;
+    return null;
   }
 
   return (
-    <>
-      <span className="fw-bold align-self-start ms-3">{text}</span>
+    <div style={{width: parentWidth}} className="mb-4 d-flex flex-column gap-2 align-items-start">
+      <span className="fw-bold align-self-start ps-2">{text}</span>
 
       <div
         style={{ overflowX: "scroll" }}
-        className="d-flex flex-row gap-2 p-2 ps-3 justify-content-start w-100 align-items-start mb-4"
+        className="d-flex flex-row gap-2 p-2 justify-content-start w-100 align-items-start"
       >
         {moviesToShow.map((m) => (
           <MovieButton
@@ -188,6 +195,6 @@ const MovieCollection = ({
           />
         ))}
       </div>
-    </>
+    </div>
   );
 };
