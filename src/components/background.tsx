@@ -4,16 +4,22 @@ import "./background.css";
 
 export const Background = () => {
   const location = useLocation();
-
   const { selectedFilm, isBgFilmOn, isBgAnimated } = useFilmStore();
 
   return (
     <>
-      {isBgFilmOn && location.pathname !== "/movieslist" ? (
+      {isBgFilmOn && location.pathname !== "/movieslist" && selectedFilm ? (
         <>
-          <img src={selectedFilm?.imagePath} className="bg-image" />
+          <img 
+            src={selectedFilm.imagePath} 
+            className="bg-image" 
+            alt="background"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = "none";
+            }}
+          />
           <div
-            style={{ zIndex: "-4", backgroundColor: "rgba(0, 0, 0, 0.5)" }}
+            style={{ zIndex: "-4", backgroundColor: "rgba(0, 0, 0, 0.6)" }}
             className="h-100 w-100 position-absolute"
           ></div>
         </>
@@ -33,7 +39,6 @@ export const Background = () => {
 };
 
 export const PaymentBackground = () => {
-
   const { isBgAnimated } = useFilmStore();
 
   return (

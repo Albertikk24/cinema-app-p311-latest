@@ -9,15 +9,18 @@ export interface Movie {
   pricePerTicket: number;
   director: Director;
   cast: Actor[];
-  filmType: "сейчас" | "скоро"
+  filmType: "сейчас" | "скоро";
 }
 
 export interface Director extends MovieCast {}
 
-export interface Actor extends MovieCast {}
+export interface Actor extends MovieCast {
+  biography?: string;
+  photoUrl?: string;
+}
 
 export interface MovieCast extends Human {
-  revards: Revard[];
+  awards: Award[];
   movies: Movie[];
 }
 
@@ -28,31 +31,28 @@ export interface Human {
   age: number;
 }
 
-export interface Revard {
+export interface Award {
   id: number;
-  age: number;
+  year: number;
   name: string;
   movie: Movie;
   recipient: MovieCast;
 }
 
 export interface Hall {
-  name: string;
   id: number;
-  film: Movie;
+  name: string;
   rows: number;
   cols: number;
   appointments: Appointment[];
 }
 
-
-export interface Order{
+export interface Order {
   id: number;
-  
-  tickets: Ticket[]
+  tickets: Ticket[];
 }
 
-export interface Ticket{
+export interface Ticket {
   id: number;
   row: number;
   place: number;

@@ -1,0 +1,96 @@
+.bg-color {
+  z-index: -5;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at center, #0011ff20 0%, #000000 100%);
+}
+
+.bg-payment-color {
+  z-index: -5;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at center, #00eeff20 0%, #000000 100%);
+}
+
+.light-blue {
+  background-color: #268ef0;
+}
+
+.dark-purple {
+  background-color: #8c19f8;
+}
+
+.light-green {
+  background-color: #69ff06;
+}
+
+.salat-green {
+  background-color: #b3ff00;
+}
+
+.ball-top {
+  left: 10%;
+  top: 5%;
+}
+
+.ball-bottom {
+  right: 10%;
+  bottom: 5%;
+}
+
+.ball {
+  z-index: -1;
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: none;
+  filter: blur(100px);
+  opacity: 0.7;
+}
+
+/* Плавное движение по кругу */
+.ball-animated {
+  animation: floatAround 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translate(50px, -30px) scale(1.1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-30px, 50px) scale(0.9);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translate(30px, 30px) scale(1.05);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50px, -50px) scale(1);
+    opacity: 0.5;
+  }
+}
+
+/* Разные скорости для разных шаров */
+.ball-top.ball-animated {
+  animation: floatAround 15s ease-in-out infinite alternate;
+}
+
+.ball-bottom.ball-animated {
+  animation: floatAround 20s ease-in-out infinite alternate-reverse;
+}
+
+/* Эффект пульсации при наведении */
+.ball:hover {
+  filter: blur(120px);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}

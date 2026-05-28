@@ -1,11 +1,19 @@
 import { useNavigate } from "react-router-dom";
-import { Carusel } from "./carusel";
-import { CINEMA_NAME, DESCRIPTION_TEXTS } from "../App";
+import { Carusel } from "../components/carusel";
+import { CINEMA_NAME, DESCRIPTION_TEXTS } from "../constants";
 import { useState } from "react";
+import { useIsMobile } from "../hooks/useMediaQuery";
 
 export const Home = () => {
   const navigate = useNavigate();
   const [isSettingsOpen, setSettingsOpen] = useState<boolean>(false);
+
+  const isMobile = useIsMobile();
+
+  const nameSize = isMobile ? "54px" : "80px";
+  const textWidth = isMobile ? "100%" : "30%";
+  const textSize = isMobile ? "14px" : "18px";
+  const buttonWidth = isMobile ? "50%" : "200px";
 
   const handleContactsClick = () => {
     setSettingsOpen(false);
@@ -22,15 +30,6 @@ export const Home = () => {
   const handleSettingsClick = () => {
     setSettingsOpen(!isSettingsOpen);
   };
-  
-  const isMobile = window.innerWidth < 800;
-
-  const nameSize = isMobile ? "54px" : "80px";
-
-  const textWidth = isMobile ? "100%" : "30%";
-  const textSize = isMobile ? "14" : "18";
-
-  const buttonWidth = isMobile ? "50%" : "200px";
 
   return (
     <div
@@ -84,7 +83,7 @@ export const Home = () => {
       {isSettingsOpen && (
         <div
           style={{ backgroundColor: "rgba(1, 1, 1, 0.7)" }}
-          className="position-absolute position-relative w-100 h-100 px-3 d-flex flex-column gap-2 align-items-center justify-content-center"
+          className="position-absolute w-100 h-100 px-3 d-flex flex-column gap-2 align-items-center justify-content-center"
           onClick={handleSettingsClick}
         >
           <div
@@ -94,14 +93,13 @@ export const Home = () => {
           >
             <button
               onClick={handleContactsClick}
-              className="btn btn-outline-light border-0 "
+              className="btn btn-outline-light border-0"
             >
               Контакты
             </button>
-
             <button
               onClick={handleAboutClick}
-              className="btn btn-outline-light border-0 "
+              className="btn btn-outline-light border-0"
             >
               О проекте
             </button>

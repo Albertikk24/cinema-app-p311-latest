@@ -3,12 +3,19 @@ import { useFilmStore } from "../FilmStore";
 import { HALLS } from "../lib/data";
 import type { Hall } from "../lib/type";
 import "./halls.css";
-import { Background } from "./background";
+import { Background } from "../components/background";
+import { useIsMobile } from "../hooks/useMediaQuery";
 
 export const Halls = () => {
   const { selectedFilm, setHall } = useFilmStore();
-
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
+
+  // Проверка на null
+  if (!selectedFilm) {
+    navigate("/movieslist");
+    return null;
+  }
 
   const handleBackClick = () => {
     navigate("/movie");
@@ -23,26 +30,22 @@ export const Halls = () => {
     navigate("/datetime");
   };
 
-  const isMobile = window.innerWidth < 800;
-
   const nameSize = isMobile ? "20px" : "26px";
-
   const textSize = isMobile ? "14px" : "20px";
-
   const buttonWidth = isMobile ? "80%" : "250px";
 
   return (
     <div className="d-flex flex-column gap-3 align-items-center halls-container">
       <Background />
       <button
-        style={{ left: "10px", top: "10px" }}
+        style={{ position: "absolute", left: "10px", top: "10px" }}
         onClick={handleBackClick}
         className="back-btn"
       >
         ←
       </button>
       <button
-        style={{ right: "10px", top: "10px" }}
+        style={{ position: "absolute", right: "10px", top: "10px" }}
         onClick={handleCloseClick}
         className="back-btn"
       >
@@ -53,9 +56,9 @@ export const Halls = () => {
         style={{ fontSize: nameSize }}
         className="text-center px-3 text-wrap lh-1"
       >
-        {selectedFilm?.name}
+        {selectedFilm.name}
       </span>
-      <span style={{ fontSize: textSize }} className="text-center px-3 ">
+      <span style={{ fontSize: textSize }} className="text-center px-3">
         Выберите зал
       </span>
       <div

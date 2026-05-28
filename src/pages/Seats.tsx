@@ -3,8 +3,7 @@ import { useState } from "react";
 import { useFilmStore, type Place } from "../FilmStore";
 import type { Order, Ticket } from "../lib/type";
 import "./seats.css";
-import { Background } from "./background";
-
+import { Background } from "../components/background";
 
 export const Seats = () => {
   const navigate = useNavigate();
@@ -16,28 +15,32 @@ export const Seats = () => {
     selectedAppointment,
     selectedFilm,
     reservedSeats,
-    setReservedSeats,
+    addReservedSeats,
     setCurrentOrder,
   } = useFilmStore();
 
   const [selectedSeats, setSeats] = useState<Place[]>([]);
 
+  // Проверка на null
+  if (!selectedFilm || !selectedHall || !selectedFilmTime || !selectedAppointment) {
+    navigate("/movieslist");
+    return null;
+  }
+
   const onSeatClick = (r: number, c: number) => {
     if (selectedSeats.find((s) => s.row === r && s.seat === c)) {
-      setSeats((state) => {
-        return state.filter((s) => !(s.row === r && s.seat === c));
-      });
+      setSeats((state) => state.filter((s) => !(s.row === r && s.seat === c)));
     } else {
       setSeats((state) => {
-        const seat = {
-          hallId: selectedHall?.id,
-          filmTimeId: selectedFilmTime?.id,
-          appointmentId: selectedAppointment?.id,
-          filmId: selectedFilm?.id,
+        const seat: Place = {
+          hallId: selectedHall.id,
+          filmTimeId: selectedFilmTime.id,
+          appointmentId: selectedAppointment.id,
+          filmId: selectedFilm.id,
           row: r,
           seat: c,
-        } as Place;
-        return state.concat(seat);
+        };
+        return [...state, seat];
       });
     }
   };
@@ -52,28 +55,25 @@ export const Seats = () => {
   };
 
   const handlePayClick = () => {
-    setReservedSeats(selectedSeats);
-    let tickets = [] as Ticket[];
-    for (let i = 0; i < selectedSeats.length; i++) {
-      let place = selectedSeats[i];
-      const ticket = {
-        id: i + 1,
-        row: place.row,
-        place: place.seat,
-        time: selectedFilmTime?.time,
-        date: selectedAppointment?.data,
-        price: selectedFilm?.pricePerTicket,
-        film: selectedFilm?.name,
-        hall: String(selectedHall?.id),
-      } as Ticket;
-      tickets = tickets.concat(ticket);
-    }
-    const order = { id: 1, tickets: tickets } as Order;
+    addReservedSeats(selectedSeats);
 
+    const tickets: Ticket[] = selectedSeats.map((place, index) => ({
+      id: Date.now() + index,
+      row: place.row,
+      place: place.seat,
+      time: selectedFilmTime.time,
+      date: selectedAppointment.date,
+      price: selectedFilm.pricePerTicket,
+      film: selectedFilm.name,
+      hall: selectedHall.name,
+    }));
+
+    const order: Order = { id: Date.now(), tickets };
     setCurrentOrder(order);
-
     navigate("/payment");
   };
+
+  const totalPrice = selectedSeats.length * selectedFilm.pricePerTicket;
 
   return (
     <div className="d-flex flex-column gap-2 align-items-center seats-container">
@@ -96,37 +96,30 @@ export const Seats = () => {
         style={{ height: "320px", width: "225px" }}
         className="mt-5 rounded-4 overflow-hidden shadow"
       >
-        <img width={"100%"} src={selectedFilm?.imagePath} />
+        <img width="100%" src={selectedFilm.imagePath} alt={selectedFilm.name} />
       </div>
-      <span className="display-3 text-center w-100 px-3">
-        {selectedFilm?.name}
-      </span>
+      <span className="display-3 text-center w-100 px-3">{selectedFilm.name}</span>
       <div className="d-flex flex-row gap-2 text-info fs-3">
-        <span>{selectedAppointment?.data}</span>
-        <span>{selectedFilmTime?.time}</span>
+        <span>{selectedAppointment.date}</span>
+        <span>{selectedFilmTime.time}</span>
       </div>
 
       <div className="d-flex flex-column gap-1 align-self-center">
-        {Array.from({ length: selectedHall?.rows ?? 1 }, (_, ir) => (
+        {Array.from({ length: selectedHall.rows }, (_, ir) => (
           <div key={ir} className="d-flex flex-row gap-1">
-            {Array.from({ length: selectedHall?.cols ?? 1 }, (_, ic) => (
+            {Array.from({ length: selectedHall.cols }, (_, ic) => (
               <Seat
-                key={ic + ir}
-                onClick={() => {
-                  onSeatClick(ir, ic);
-                }}
-                isSelected={
-                  selectedSeats.find((s) => s.row === ir && s.seat === ic) !==
-                  undefined
-                }
+                key={`${ir}-${ic}`}
+                onClick={() => onSeatClick(ir, ic)}
+                isSelected={selectedSeats.some((s) => s.row === ir && s.seat === ic)}
                 isBusy={reservedSeats.some(
                   (s) =>
-                    s.hallId === selectedHall?.id &&
-                    s.appointmentId === selectedAppointment?.id &&
-                    s.filmTimeId === selectedFilmTime?.id &&
-                    s.filmId === selectedFilm?.id &&
+                    s.hallId === selectedHall.id &&
+                    s.appointmentId === selectedAppointment.id &&
+                    s.filmTimeId === selectedFilmTime.id &&
+                    s.filmId === selectedFilm.id &&
                     s.row === ir &&
-                    s.seat === ic,
+                    s.seat === ic
                 )}
               />
             ))}
@@ -135,10 +128,7 @@ export const Seats = () => {
       </div>
 
       <div className="d-flex flex-row gap-1 w-100 justify-content-between align-items-center px-5 mt-3">
-        <span className="display-5 text-info">
-          {selectedSeats.length * (selectedFilm?.pricePerTicket ?? 0)} ₽
-        </span>
-
+        <span className="display-5 text-info">{totalPrice} ₽</span>
         <button
           style={{ textTransform: "uppercase" }}
           disabled={selectedSeats.length === 0}
@@ -160,23 +150,16 @@ interface SeatProps {
 
 const Seat = ({ isBusy, isSelected, onClick }: SeatProps) => {
   const handleSeatClick = () => {
-    if (isBusy) {
-      return;
-    }
-
+    if (isBusy) return;
     onClick();
   };
 
   let style = "";
-
-  if (isBusy) {
-    style = "busy";
-  } else if (isSelected) {
-    style = "selected";
-  }
+  if (isBusy) style = "busy";
+  else if (isSelected) style = "selected";
 
   return (
-    <div onClick={handleSeatClick} className="seat-container">
+    <div onClick={handleSeatClick} className="seat-container" role="button" aria-label="Место">
       <div className={"base " + style}></div>
       <div className={"top " + style}></div>
     </div>

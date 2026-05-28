@@ -1,13 +1,47 @@
-.bg-image{
-  z-index: -5;
-  filter: blur(20px);
-  position: absolute;
+.movies-list-container {
   height: 100dvh;
-}
-
-.movies-list-container{
-  height: 100dvh;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   position: relative;
+  padding-bottom: 30px;
 }
 
+/* КРАСИВЫЙ ГОРИЗОНТАЛЬНЫЙ СКРОЛЛБАР */
+.custom-horizontal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #0d6efd rgba(255, 255, 255, 0.15);
+}
+
+.custom-horizontal-scroll::-webkit-scrollbar {
+  height: 6px;
+  display: block;
+}
+
+.custom-horizontal-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-horizontal-scroll::-webkit-scrollbar-thumb {
+  background: #0d6efd;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.custom-horizontal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0b5ed7;
+}
+
+/* Вертикальный скролл страницы */
+.movies-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.movies-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.movies-list-container::-webkit-scrollbar-thumb {
+  background: rgba(13, 110, 253, 0.5);
+  border-radius: 3px;
+}
